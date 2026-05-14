@@ -1,0 +1,1237 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Sthenjwa Catering & Décor - Elegant events without the stress. Luxury catering and event décor in Durban, South Africa.">
+  <title>Sthenjwa Catering & Décor | Luxury Events</title>
+  
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Bodoni+Moda:wght@400;500;600;700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  
+  <style>
+    /* CSS Reset & Base */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Inter', 'General Sans', sans-serif;
+      background-color: #F8F5F0;
+      color: #111111;
+      line-height: 1.6;
+    }
+
+    /* Headings */
+    h1, h2, h3, h4, h5, h6 {
+      font-family: 'Cormorant Garamond', 'Bodoni Moda', serif;
+    }
+
+    /* Utility Classes */
+    .container {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 0 1.5rem;
+    }
+
+    .hero-text {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(2.5rem, 8vw, 4.5rem);
+      font-weight: 300;
+      line-height: 1.2;
+    }
+
+    .section-heading {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(2rem, 6vw, 3.5rem);
+      font-weight: 300;
+      line-height: 1.2;
+    }
+
+    .subheading {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(1.25rem, 3vw, 1.75rem);
+      font-weight: 300;
+      line-height: 1.5;
+    }
+
+    .body-text {
+      font-family: 'Inter', sans-serif;
+      font-size: clamp(1rem, 2vw, 1.125rem);
+      line-height: 1.7;
+    }
+
+    .cinematic-button {
+      padding: 0.75rem 2rem;
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1rem;
+      letter-spacing: 0.05em;
+      border: none;
+      cursor: pointer;
+      transition: all 0.5s ease;
+      display: inline-block;
+    }
+
+    /* Animations */
+    @keyframes fadeIn {
+      from {
+        opacity: 0;
+      }
+      to {
+        opacity: 1;
+      }
+    }
+
+    @keyframes fadeInUp {
+      from {
+        opacity: 0;
+        transform: translateY(20px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes scaleIn {
+      from {
+        opacity: 0;
+        transform: scale(0.95);
+      }
+      to {
+        opacity: 1;
+        transform: scale(1);
+      }
+    }
+
+    @keyframes bounce {
+      0%, 100% {
+        transform: translateY(0);
+      }
+      50% {
+        transform: translateY(-10px);
+      }
+    }
+
+    .animate-fade-in {
+      animation: fadeIn 0.6s ease-out;
+    }
+
+    .animate-fade-in-up {
+      animation: fadeInUp 0.8s ease-out;
+    }
+
+    .animate-scale-in {
+      animation: scaleIn 0.6s ease-out;
+    }
+
+    .animate-bounce {
+      animation: bounce 2s infinite;
+    }
+
+    /* Navigation */
+    nav {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 50;
+      background-color: transparent;
+      transition: all 0.5s ease;
+      padding: 1rem 1.5rem;
+    }
+
+    nav.scrolled {
+      background-color: rgba(255, 255, 255, 0.95);
+      backdrop-filter: blur(10px);
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+    }
+
+    .nav-container {
+      max-width: 1280px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .logo {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.5rem;
+      font-weight: 300;
+      letter-spacing: 0.05em;
+    }
+
+    .nav-links {
+      display: none;
+      list-style: none;
+      gap: 2rem;
+      font-size: 0.875rem;
+    }
+
+    .nav-links a {
+      color: inherit;
+      text-decoration: none;
+      transition: color 0.3s ease;
+    }
+
+    .nav-links a:hover {
+      color: #C8A96B;
+    }
+
+    .nav-button {
+      display: none;
+      background-color: #111111;
+      color: #F8F5F0;
+      padding: 0.5rem 1.5rem;
+      border: none;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+
+    .nav-button:hover {
+      background-color: #B85C38;
+    }
+
+    .mobile-button {
+      display: block;
+      background: none;
+      border: none;
+      cursor: pointer;
+      padding: 0.5rem;
+      font-size: 1.5rem;
+    }
+
+    @media (min-width: 768px) {
+      .nav-links {
+        display: flex;
+      }
+
+      .nav-button {
+        display: block;
+      }
+
+      .mobile-button {
+        display: none;
+      }
+    }
+
+    /* Hero Section */
+    .hero {
+      position: relative;
+      height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      margin-top: 80px;
+    }
+
+    .hero-background {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, rgba(17, 17, 17, 0.5) 0%, rgba(91, 70, 54, 0.4) 50%, rgba(17, 17, 17, 0.6) 100%);
+      z-index: 1;
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 10;
+      text-align: center;
+      max-width: 56rem;
+      padding: 1.5rem;
+      animation: fadeIn 0.8s ease-out;
+    }
+
+    .hero-content h1 {
+      color: #111111;
+      margin-bottom: 1.5rem;
+    }
+
+    .hero-content .gold {
+      color: #C8A96B;
+      display: block;
+    }
+
+    .hero-content p {
+      color: #5B4636;
+      margin-bottom: 3rem;
+      max-width: 40rem;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    .button-group {
+      display: flex;
+      flex-direction: column;
+      gap: 1.5rem;
+      justify-content: center;
+      align-items: center;
+    }
+
+    @media (min-width: 640px) {
+      .button-group {
+        flex-direction: row;
+      }
+    }
+
+    .btn-primary {
+      background-color: #111111;
+      color: #F8F5F0;
+      border: 1px solid #111111;
+    }
+
+    .btn-primary:hover {
+      background-color: #C8A96B;
+      color: #111111;
+      border-color: #C8A96B;
+    }
+
+    .btn-secondary {
+      background-color: transparent;
+      color: #111111;
+      border: 1px solid #111111;
+    }
+
+    .btn-secondary:hover {
+      background-color: #111111;
+      color: #F8F5F0;
+    }
+
+    .scroll-indicator {
+      position: absolute;
+      bottom: 2rem;
+      left: 50%;
+      transform: translateX(-50%);
+      color: #C8A96B;
+      font-size: 1.5rem;
+      animation: bounce 2s infinite;
+    }
+
+    /* Services Section */
+    .services {
+      padding: 6rem 1.5rem;
+      background-color: #111111;
+      color: #F8F5F0;
+    }
+
+    .services .container {
+      max-width: 1280px;
+    }
+
+    .section-title {
+      text-align: center;
+      margin-bottom: 1rem;
+      color: #C8A96B;
+    }
+
+    .section-subtitle {
+      text-align: center;
+      margin-bottom: 5rem;
+      max-width: 42rem;
+      margin-left: auto;
+      margin-right: auto;
+      color: #5B4636;
+    }
+
+    .services-grid {
+      display: grid;
+      gap: 2rem;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    }
+
+    @media (min-width: 768px) {
+      .services-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (min-width: 1024px) {
+      .services-grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+
+    .service-card {
+      background: linear-gradient(to bottom right, #5B4636, #111111);
+      padding: 2rem;
+      border: 1px solid rgba(200, 169, 107, 0.3);
+      position: relative;
+      overflow: hidden;
+      transition: all 0.5s ease;
+    }
+
+    .service-card:hover {
+      border-color: #C8A96B;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+    }
+
+    .service-card h3 {
+      color: #C8A96B;
+      margin-bottom: 1rem;
+      font-size: 1.5rem;
+    }
+
+    .service-card p {
+      color: rgba(248, 245, 240, 0.8);
+    }
+
+    .service-card::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 0;
+      height: 4px;
+      background-color: #C8A96B;
+      transition: width 0.5s ease;
+    }
+
+    .service-card:hover::after {
+      width: 100%;
+    }
+
+    /* Gallery Section */
+    .gallery {
+      padding: 6rem 1.5rem;
+      background-color: #F8F5F0;
+    }
+
+    .gallery .container {
+      max-width: 1280px;
+    }
+
+    .gallery-grid {
+      display: grid;
+      gap: 2rem;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      auto-rows: 400px;
+    }
+
+    @media (min-width: 768px) {
+      .gallery-grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+
+    .gallery-item {
+      position: relative;
+      overflow: hidden;
+      background-color: #ccc;
+      cursor: pointer;
+      transition: all 0.7s ease;
+    }
+
+    @media (min-width: 768px) {
+      .gallery-item:nth-child(1) {
+        grid-column: span 2;
+        grid-row: span 2;
+      }
+    }
+
+    .gallery-item-bg {
+      width: 100%;
+      height: 100%;
+      background-size: cover;
+      background-position: center;
+      transition: transform 0.7s ease;
+    }
+
+    .gallery-item:hover .gallery-item-bg {
+      transform: scale(1.1);
+    }
+
+    .gallery-item-content {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      padding: 2rem;
+      color: #F8F5F0;
+      z-index: 10;
+    }
+
+    .gallery-item-content h3 {
+      color: #C8A96B;
+      font-size: 1.5rem;
+      margin-bottom: 0.75rem;
+    }
+
+    .gallery-item-content p {
+      color: rgba(248, 245, 240, 0.9);
+      font-size: 0.95rem;
+    }
+
+    /* Timeline Section */
+    .timeline {
+      padding: 6rem 1.5rem;
+      background-color: #111111;
+      color: #F8F5F0;
+    }
+
+    .timeline .container {
+      max-width: 56rem;
+    }
+
+    .timeline-content {
+      display: flex;
+      flex-direction: column;
+      gap: 4rem;
+    }
+
+    .timeline-item {
+      display: flex;
+      gap: 3rem;
+      align-items: flex-start;
+      animation: fadeInUp 0.8s ease-out;
+      opacity: 0;
+    }
+
+    .timeline-item.visible {
+      opacity: 1;
+    }
+
+    .timeline-step {
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 64px;
+      height: 64px;
+      border: 2px solid #C8A96B;
+      border-radius: 50%;
+      background-color: #5B4636;
+    }
+
+    .timeline-step span {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.25rem;
+      font-weight: 300;
+      color: #C8A96B;
+    }
+
+    .timeline-body h3 {
+      color: #C8A96B;
+      font-size: 1.5rem;
+      margin-bottom: 0.75rem;
+    }
+
+    .timeline-body p {
+      color: rgba(248, 245, 240, 0.8);
+    }
+
+    /* Menu Section */
+    .menu {
+      padding: 6rem 1.5rem;
+      background-color: #F8F5F0;
+    }
+
+    .menu .container {
+      max-width: 96rem;
+    }
+
+    .menu-grid {
+      display: grid;
+      gap: 4rem;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    }
+
+    @media (min-width: 768px) {
+      .menu-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    .menu-category {
+      border-left: 2px solid #C8A96B;
+      padding-left: 2rem;
+      padding-top: 1rem;
+      padding-bottom: 1rem;
+      transition: border-color 0.5s ease;
+    }
+
+    .menu-category:hover {
+      border-left-color: #B85C38;
+    }
+
+    .menu-category h3 {
+      color: #111111;
+      font-size: 1.5rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .menu-items {
+      list-style: none;
+    }
+
+    .menu-items li {
+      display: flex;
+      gap: 1rem;
+      margin-bottom: 1rem;
+      color: #5B4636;
+    }
+
+    .menu-items li span {
+      color: #C8A96B;
+      font-weight: bold;
+      margin-top: 4px;
+      flex-shrink: 0;
+    }
+
+    /* Testimonials Section */
+    .testimonials {
+      padding: 6rem 1.5rem;
+      background-color: #111111;
+    }
+
+    .testimonials .container {
+      max-width: 56rem;
+    }
+
+    .testimonials-grid {
+      display: grid;
+      gap: 3rem;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    }
+
+    @media (min-width: 768px) {
+      .testimonials-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    .testimonial-card {
+      background: linear-gradient(to bottom right, #5B4636, #111111);
+      padding: 2rem;
+      border: 1px solid rgba(200, 169, 107, 0.2);
+      transition: all 0.5s ease;
+    }
+
+    .testimonial-card:hover {
+      border-color: rgba(200, 169, 107, 0.5);
+    }
+
+    .testimonial-quote {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.5rem;
+      font-weight: 300;
+      color: #C8A96B;
+      margin-bottom: 1.5rem;
+      line-height: 1.6;
+    }
+
+    .testimonial-author {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.125rem;
+      color: #F8F5F0;
+      margin-bottom: 0.5rem;
+    }
+
+    .testimonial-event {
+      font-size: 0.95rem;
+      color: rgba(248, 245, 240, 0.6);
+    }
+
+    /* CTA Section */
+    .cta {
+      padding: 6rem 1.5rem;
+      background-color: #C8A96B;
+      text-align: center;
+    }
+
+    .cta .container {
+      max-width: 56rem;
+    }
+
+    .cta h2 {
+      color: #111111;
+      margin-bottom: 1.5rem;
+    }
+
+    .cta p {
+      color: rgba(17, 17, 17, 0.9);
+      margin-bottom: 3rem;
+    }
+
+    .cta-button {
+      background-color: #111111;
+      color: #F8F5F0;
+      padding: 1rem 2rem;
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.125rem;
+      border: none;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.75rem;
+      transition: all 0.5s ease;
+    }
+
+    .cta-button:hover {
+      background-color: #B85C38;
+      transform: scale(1.05);
+    }
+
+    .cta-contact {
+      margin-top: 2rem;
+      color: rgba(17, 17, 17, 0.7);
+    }
+
+    .cta-contact strong {
+      color: #111111;
+    }
+
+    /* Footer */
+    footer {
+      background-color: #111111;
+      color: #F8F5F0;
+      padding: 3rem 1.5rem;
+      border-top: 1px solid rgba(200, 169, 107, 0.2);
+    }
+
+    .footer-container {
+      max-width: 1280px;
+      margin: 0 auto;
+    }
+
+    .footer-grid {
+      display: grid;
+      gap: 3rem;
+      margin-bottom: 3rem;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    }
+
+    .footer-section h3 {
+      color: #C8A96B;
+      font-size: 1.25rem;
+      margin-bottom: 1rem;
+    }
+
+    .footer-section p {
+      color: rgba(248, 245, 240, 0.6);
+      margin-bottom: 1rem;
+    }
+
+    .footer-links {
+      list-style: none;
+    }
+
+    .footer-links li {
+      margin-bottom: 0.75rem;
+    }
+
+    .footer-links a {
+      color: rgba(248, 245, 240, 0.8);
+      text-decoration: none;
+      transition: color 0.3s ease;
+    }
+
+    .footer-links a:hover {
+      color: #C8A96B;
+    }
+
+    .footer-bottom {
+      border-top: 1px solid rgba(200, 169, 107, 0.2);
+      padding-top: 2rem;
+      text-align: center;
+      color: rgba(248, 245, 240, 0.6);
+      font-size: 0.95rem;
+    }
+
+    /* Floating WhatsApp Button */
+    .floating-button {
+      position: fixed;
+      bottom: 2rem;
+      right: 2rem;
+      width: 56px;
+      height: 56px;
+      background-color: #25D366;
+      border: none;
+      border-radius: 50%;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.5rem;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+      transition: all 0.5s ease;
+      z-index: 40;
+    }
+
+    .floating-button:hover {
+      background-color: #20BA5A;
+      transform: scale(1.1);
+      box-shadow: 0 8px 20px rgba(37, 211, 102, 0.3);
+    }
+
+    .floating-tooltip {
+      position: absolute;
+      right: 100%;
+      top: 50%;
+      transform: translateY(-50%);
+      background-color: #111111;
+      color: #F8F5F0;
+      padding: 0.5rem 1rem;
+      border-radius: 0;
+      white-space: nowrap;
+      margin-right: 1rem;
+      font-size: 0.875rem;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.3s ease;
+    }
+
+    .floating-button:hover .floating-tooltip {
+      opacity: 1;
+    }
+
+    @media (max-width: 640px) {
+      .floating-button {
+        bottom: 1rem;
+        right: 1rem;
+        width: 48px;
+        height: 48px;
+        font-size: 1.25rem;
+      }
+    }
+
+    /* Scroll animations */
+    .fade-in-on-scroll {
+      opacity: 0;
+      transform: translateY(30px);
+      transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+    }
+
+    .fade-in-on-scroll.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  </style>
+</head>
+<body>
+  <!-- Navigation -->
+  <nav id="navbar">
+    <div class="nav-container">
+      <div class="logo">Sthenjwa</div>
+      <ul class="nav-links">
+        <li><a href="#services">Services</a></li>
+        <li><a href="#gallery">Gallery</a></li>
+        <li><a href="#menu">Menu</a></li>
+        <li><a href="#timeline">Experience</a></li>
+      </ul>
+      <button class="nav-button" onclick="openWhatsApp()">Book Event</button>
+      <button class="mobile-button" onclick="openWhatsApp()">📱</button>
+    </div>
+  </nav>
+
+  <!-- Hero Section -->
+  <section class="hero">
+    <div class="hero-background"></div>
+    <div class="hero-content">
+      <h1 class="hero-text">
+        Curating unforgettable
+        <span class="gold">celebrations</span>
+      </h1>
+      <p class="subheading">
+        Luxury catering and décor experiences crafted for Durban's most meaningful moments
+      </p>
+      <div class="button-group">
+        <button class="cinematic-button btn-primary" onclick="openWhatsApp()">
+          Book Your Event
+        </button>
+        <a href="#services" class="cinematic-button btn-secondary">
+          View Services
+        </a>
+      </div>
+    </div>
+    <div class="scroll-indicator">▼</div>
+  </section>
+
+  <!-- Services Section -->
+  <section id="services" class="services">
+    <div class="container">
+      <h2 class="section-heading section-title">Our Services</h2>
+      <p class="body-text section-subtitle">
+        Elegant events without the stress. From intimate gatherings to grand celebrations
+      </p>
+      
+      <div class="services-grid">
+        <div class="service-card">
+          <h3>Catering</h3>
+          <p class="body-text">Bespoke culinary experiences featuring gourmet platters and traditional cuisine</p>
+        </div>
+        
+        <div class="service-card">
+          <h3>Weddings</h3>
+          <p class="body-text">Luxurious wedding catering and décor styling for your perfect day</p>
+        </div>
+        
+        <div class="service-card">
+          <h3>Décor Styling</h3>
+          <p class="body-text">Cinematic event installations and elegant table arrangements</p>
+        </div>
+        
+        <div class="service-card">
+          <h3>Corporate Events</h3>
+          <p class="body-text">Professional catering and décor for business celebrations</p>
+        </div>
+        
+        <div class="service-card">
+          <h3>Traditional Ceremonies</h3>
+          <p class="body-text">Respectfully designed ceremonies honoring cultural traditions</p>
+        </div>
+        
+        <div class="service-card">
+          <h3>Private Celebrations</h3>
+          <p class="body-text">Baby showers, anniversaries, and intimate luxury gatherings</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Gallery Section -->
+  <section id="gallery" class="gallery">
+    <div class="container">
+      <h2 class="section-heading" style="text-align: center; margin-bottom: 5rem;">Featured Events</h2>
+      
+      <div class="gallery-grid">
+        <!-- Feature 1 -->
+        <div class="gallery-item">
+          <div class="gallery-item-bg" style="background: linear-gradient(135deg, rgba(17, 17, 17, 0.3) 0%, rgba(200, 169, 107, 0.2) 100%), url('data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 800 600%22><rect width=%22800%22 height=%22600%22 fill=%22%23C8A96B%22/><circle cx=%22200%22 cy=%22150%22 r=%22100%22 fill=%22%235B4636%22 opacity=%220.1%22/><circle cx=%22600%22 cy=%22400%22 r=%22150%22 fill=%22%23111111%22 opacity=%220.05%22/></svg>');"></div>
+          <div class="gallery-item-content">
+            <h3>Wedding Receptions</h3>
+            <p>Cinematic celebrations with elegant table styling and gourmet service</p>
+          </div>
+        </div>
+
+        <!-- Feature 2 -->
+        <div class="gallery-item">
+          <div class="gallery-item-bg" style="background: linear-gradient(135deg, rgba(17, 17, 17, 0.4) 0%, rgba(184, 92, 56, 0.3) 100%), url('data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 400 400%22><rect width=%22400%22 height=%22400%22 fill=%22%23B85C38%22/></svg>');"></div>
+          <div class="gallery-item-content">
+            <h3>Plated Meals</h3>
+          </div>
+        </div>
+
+        <!-- Feature 3 -->
+        <div class="gallery-item">
+          <div class="gallery-item-bg" style="background: linear-gradient(135deg, rgba(17, 17, 17, 0.4) 0%, rgba(140, 154, 123, 0.3) 100%), url('data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 400 400%22><rect width=%22400%22 height=%22400%22 fill=%22%238C9A7B%22/></svg>');"></div>
+          <div class="gallery-item-content">
+            <h3>Décor Installations</h3>
+          </div>
+        </div>
+
+        <!-- Feature 4 -->
+        <div class="gallery-item">
+          <div class="gallery-item-bg" style="background: linear-gradient(135deg, rgba(17, 17, 17, 0.4) 0%, rgba(200, 169, 107, 0.3) 100%), url('data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 400 400%22><rect width=%22400%22 height=%22400%22 fill=%22%23C8A96B%22/></svg>');"></div>
+          <div class="gallery-item-content">
+            <h3>Floral Design</h3>
+          </div>
+        </div>
+
+        <!-- Feature 5 -->
+        <div class="gallery-item">
+          <div class="gallery-item-bg" style="background: linear-gradient(135deg, rgba(17, 17, 17, 0.4) 0%, rgba(91, 70, 54, 0.3) 100%), url('data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 400 400%22><rect width=%22400%22 height=%22400%22 fill=%22%235B4636%22/></svg>');"></div>
+          <div class="gallery-item-content">
+            <h3>Ambiance & Lighting</h3>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Timeline Section -->
+  <section id="timeline" class="timeline">
+    <div class="container">
+      <h2 class="section-heading" style="text-align: center; color: #C8A96B; margin-bottom: 1rem;">Your Event Journey</h2>
+      <p class="body-text section-subtitle" style="color: #5B4636;">
+        From initial consultation to celebration, we guide you through every moment
+      </p>
+
+      <div class="timeline-content">
+        <div class="timeline-item">
+          <div class="timeline-step"><span>01</span></div>
+          <div class="timeline-body">
+            <h3>Consultation</h3>
+            <p class="body-text">We listen to your vision, understand your needs, and craft a personalized event strategy</p>
+          </div>
+        </div>
+
+        <div class="timeline-item">
+          <div class="timeline-step"><span>02</span></div>
+          <div class="timeline-body">
+            <h3>Planning</h3>
+            <p class="body-text">Detailed design concepts, menu curation, and logistics planning tailored to your celebration</p>
+          </div>
+        </div>
+
+        <div class="timeline-item">
+          <div class="timeline-step"><span>03</span></div>
+          <div class="timeline-body">
+            <h3>Setup</h3>
+            <p class="body-text">Elegant installation of décor, table styling, and kitchen preparation before your guests arrive</p>
+          </div>
+        </div>
+
+        <div class="timeline-item">
+          <div class="timeline-step"><span>04</span></div>
+          <div class="timeline-body">
+            <h3>Celebration</h3>
+            <p class="body-text">Seamless service, exquisite cuisine, and memorable moments throughout your event</p>
+          </div>
+        </div>
+
+        <div class="timeline-item">
+          <div class="timeline-step"><span>05</span></div>
+          <div class="timeline-body">
+            <h3>Reflection</h3>
+            <p class="body-text">Professional cleanup and a personal follow-up to ensure your complete satisfaction</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Menu Section -->
+  <section id="menu" class="menu">
+    <div class="container">
+      <h2 class="section-heading" style="text-align: center; margin-bottom: 5rem;">Culinary Experiences</h2>
+
+      <div class="menu-grid">
+        <div class="menu-category">
+          <h3>Gourmet Platters</h3>
+          <ul class="menu-items">
+            <li><span>·</span> Pan-seared duck breast</li>
+            <li><span>·</span> Lobster thermidor</li>
+            <li><span>·</span> Wagyu carpaccio</li>
+            <li><span>·</span> Foie gras terrine</li>
+          </ul>
+        </div>
+
+        <div class="menu-category">
+          <h3>Traditional Cuisine</h3>
+          <ul class="menu-items">
+            <li><span>·</span> Umngqusho</li>
+            <li><span>·</span> Bobotie</li>
+            <li><span>·</span> Sosaties</li>
+            <li><span>·</span> Braised oxtail</li>
+          </ul>
+        </div>
+
+        <div class="menu-category">
+          <h3>Buffet Experiences</h3>
+          <ul class="menu-items">
+            <li><span>·</span> Carving stations</li>
+            <li><span>·</span> Seafood displays</li>
+            <li><span>·</span> Artisan bread selection</li>
+            <li><span>·</span> Cheese & charcuterie</li>
+          </ul>
+        </div>
+
+        <div class="menu-category">
+          <h3>Dessert Collections</h3>
+          <ul class="menu-items">
+            <li><span>·</span> Chocolate soufflé</li>
+            <li><span>·</span> Crème brûlée</li>
+            <li><span>·</span> Fresh fruit tarts</li>
+            <li><span>·</span> Macarons & petit fours</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Testimonials Section -->
+  <section class="testimonials">
+    <div class="container">
+      <h2 class="section-heading" style="text-align: center; color: #C8A96B; margin-bottom: 5rem;">Client Stories</h2>
+
+      <div class="testimonials-grid">
+        <div class="testimonial-card">
+          <p class="testimonial-quote">"Sthenjwa transformed our wedding into an unforgettable masterpiece. Every detail was perfection."</p>
+          <p class="testimonial-author">— Amahle & Thabo</p>
+          <p class="testimonial-event">Wedding Reception</p>
+        </div>
+
+        <div class="testimonial-card">
+          <p class="testimonial-quote">"From catering to décor, they executed our vision flawlessly. Truly luxury done right."</p>
+          <p class="testimonial-author">— Kagiso Mthembu</p>
+          <p class="testimonial-event">Corporate Gala</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA Section -->
+  <section class="cta">
+    <div class="container">
+      <h2 class="section-heading">Let's Create Something Beautiful</h2>
+      <p class="subheading">Get a quote in under 5 minutes</p>
+      <button class="cta-button" onclick="openWhatsApp()">
+        <span>💬</span> Chat on WhatsApp
+      </button>
+      <p class="cta-contact">Call us directly: <strong>0798 129 990</strong></p>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <div class="footer-container">
+      <div class="footer-grid">
+        <div class="footer-section">
+          <h3>Sthenjwa</h3>
+          <p class="body-text">Elegant events without the stress. Luxury catering and décor for Durban's most meaningful moments.</p>
+        </div>
+
+        <div class="footer-section">
+          <h3>Contact</h3>
+          <ul class="footer-links">
+            <li><a href="tel:0798129990">0798 129 990</a></li>
+            <li><a href="https://wa.me/27798129990" target="_blank">WhatsApp Inquiry</a></li>
+            <li>Durban, South Africa</li>
+          </ul>
+        </div>
+
+        <div class="footer-section">
+          <h3>Services</h3>
+          <ul class="footer-links">
+            <li><a href="#services">Catering</a></li>
+            <li><a href="#services">Weddings</a></li>
+            <li><a href="#services">Décor Styling</a></li>
+            <li><a href="#services">Corporate Events</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        © 2024 Sthenjwa Catering & Décor. Elegant events without the stress.
+      </div>
+    </div>
+  </footer>
+
+  <!-- Floating WhatsApp Button -->
+  <button class="floating-button" onclick="openWhatsApp()" aria-label="WhatsApp">
+    💬
+    <span class="floating-tooltip">Book now</span>
+  </button>
+
+  <!-- JavaScript -->
+  <script>
+    // Navigation scroll effect
+    const navbar = document.getElementById('navbar');
+    let lastScroll = 0;
+
+    window.addEventListener('scroll', () => {
+      const currentScroll = window.scrollY;
+      if (currentScroll > 50) {
+        navbar.classList.add('scrolled');
+      } else {
+        navbar.classList.remove('scrolled');
+      }
+      lastScroll = currentScroll;
+    });
+
+    // Smooth scroll for anchor links
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+      anchor.addEventListener('click', function (e) {
+        const href = this.getAttribute('href');
+        if (href !== '#' && document.querySelector(href)) {
+          e.preventDefault();
+          document.querySelector(href).scrollIntoView({
+            behavior: 'smooth',
+            block: 'start'
+          });
+        }
+      });
+    });
+
+    // Timeline items fade-in on scroll
+    const observerOptions = {
+      threshold: 0.1,
+      rootMargin: '0px 0px -50px 0px'
+    };
+
+    const observer = new IntersectionObserver(function(entries) {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, observerOptions);
+
+    document.querySelectorAll('.timeline-item').forEach(item => {
+      observer.observe(item);
+    });
+
+    // WhatsApp function
+    function openWhatsApp() {
+      const message = encodeURIComponent('Hello Sthenjwa Catering, I would like to inquire about your services for an event.');
+      window.open(`https://wa.me/27798129990?text=${message}`, '_blank');
+    }
+
+    // Gallery items fade-in on scroll
+    document.querySelectorAll('.gallery-item').forEach((item, index) => {
+      const observer = new IntersectionObserver(function(entries) {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            setTimeout(() => {
+              entry.target.style.animation = `fadeInUp 0.6s ease-out`;
+              entry.target.style.opacity = '1';
+            }, index * 100);
+            observer.unobserve(entry.target);
+          }
+        });
+      }, observerOptions);
+      
+      item.style.opacity = '0';
+      item.style.transform = 'translateY(20px)';
+      observer.observe(item);
+    });
+
+    // Service cards fade-in on scroll
+    document.querySelectorAll('.service-card').forEach((card, index) => {
+      const observer = new IntersectionObserver(function(entries) {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            setTimeout(() => {
+              entry.target.style.animation = `fadeInUp 0.6s ease-out`;
+              entry.target.style.opacity = '1';
+            }, index * 100);
+            observer.unobserve(entry.target);
+          }
+        });
+      }, observerOptions);
+      
+      card.style.opacity = '0';
+      card.style.transform = 'translateY(20px)';
+      observer.observe(card);
+    });
+
+    // Testimonial cards fade-in on scroll
+    document.querySelectorAll('.testimonial-card').forEach((card, index) => {
+      const observer = new IntersectionObserver(function(entries) {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            setTimeout(() => {
+              entry.target.style.animation = `fadeInUp 0.6s ease-out`;
+              entry.target.style.opacity = '1';
+            }, index * 100);
+            observer.unobserve(entry.target);
+          }
+        });
+      }, observerOptions);
+      
+      card.style.opacity = '0';
+      card.style.transform = 'translateY(20px)';
+      observer.observe(card);
+    });
+  </script>
+</body>
+</html>
